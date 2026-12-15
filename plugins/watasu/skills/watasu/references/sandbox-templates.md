@@ -3,6 +3,14 @@
 A template is a reusable recipe. Each successful build creates an immutable
 template version; tags and `latest` are moving selectors over those versions.
 
+Custom template builds require positive available funds in the account that
+pays for the team. They are billed per running second at €0.000020/vCPU-second
+plus €0.000004/GiB-second. The default 2 vCPU / 4 GiB builder costs €0.2016/hour.
+Failed or canceled builds charge for actual builder running time. The builder
+stops when its paid time is exhausted; unused reservations are released after
+it stops. No saved card is required. Ready template storage is billed separately.
+Creating a draft template without a build does not require positive funds.
+
 ## Package specification
 
 The reproducible template model can describe:

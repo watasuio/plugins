@@ -152,6 +152,11 @@ resuming a stopped sandbox, its billing account must have a balance greater than
 zero. No saved card is required. Sandbox runtime and storage keep their existing
 rates. See [sandbox billing](https://docs.watasu.io/sandboxes/billing/).
 
+Custom sandbox template builds also require positive available funds and are
+billed per running second at the sandbox CPU and memory rates. The default
+2 vCPU / 4 GiB builder costs €0.2016/hour and stops when its paid time is
+exhausted. Ready template storage is billed separately.
+
 Report whether installation succeeded and tell the user:
 
 > Restart your agent to load Watasu, then sign in to Watasu when the

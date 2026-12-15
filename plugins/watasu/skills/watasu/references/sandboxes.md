@@ -33,6 +33,11 @@ by immutable ID for reproducibility; tags/latest are convenient moving selectors
 Template inputs may include packages, setup commands, environment defaults, and
 other documented build settings. Do not bake credentials into template layers.
 
+Custom template builds use the sandbox CPU/RAM rates per running second and
+require positive available funds. The default 2 vCPU / 4 GiB builder costs
+€0.2016/hour and stops when its paid time is exhausted. Template storage is a
+separate charge; reusing a ready version does not start another build.
+
 ## Create options
 
 Create requests can set template version, timeout/lifecycle, metadata,
