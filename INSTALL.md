@@ -1,10 +1,13 @@
 # Set up Watasu for your agent
 
 Set up Watasu skills and the hosted MCP connection from
-[`watasuio/plugins`](https://github.com/watasuio/plugins). Use **only the section
-for the agent running this conversation**: Claude Code, Codex, Cursor, OpenCode,
-or Pi. Reuse matching installations and preserve unrelated settings and skills.
-For another client, explain that this guide does not yet cover it.
+[`watasuio/plugins`](https://github.com/watasuio/plugins). Configure **only the
+agent running this conversation**. Reuse matching installations and preserve
+unrelated settings and skills. If this conversation is running in Claude Code,
+Codex, Cursor, OpenCode, or Pi, follow its section below. If it is running in
+another client, do not stop to ask the user — follow **Other clients** below to
+install Watasu using this client's native mechanism, and only report a blocker
+if installation is not possible in this client.
 
 ## Claude Code
 
@@ -99,6 +102,34 @@ pi mcp add watasu --url https://mcp.watasu.io/mcp
 Ask the user to run `pi mcp login watasu` and complete browser sign-in. Verify
 with `pi mcp list` and, after restarting, `/skill:watasu`. If `pi mcp` is
 unavailable, ask the user to update Pi; no MCP adapter is needed.
+
+## Other clients
+
+If the agent running this conversation is not listed above, proceed directly
+without asking the user for permission to attempt setup for this client:
+
+1. Use this client's native plugin or extension bundle if it supports bundling
+   skills and MCP servers together; otherwise configure its native Agent Skills
+   directory and remote MCP server configuration separately. Reuse any matching
+   Watasu installation and preserve all unrelated plugins, skills, and MCP
+   servers.
+2. Clone `https://github.com/watasuio/plugins.git` into a temporary directory
+   and copy the **whole** `plugins/watasu/skills/watasu` directory, including
+   `references/`, into this client's native skill or plugin location. Verify
+   that `SKILL.md` and `references/index.md` are present (copying only
+   `SKILL.md` loses the handbook), then remove the temporary clone.
+3. Configure the hosted Watasu MCP server as a remote Streamable HTTP server
+   named `watasu` at `https://mcp.watasu.io/mcp` (using OAuth when the user
+   signs in).
+4. Verify the installed plugin, skill, and MCP server configuration with this
+   client's native inspection or validation mechanism when available, then
+   continue with **Finish** below and include any client-specific restart,
+   reload, or OAuth sign-in steps.
+
+Only stop and report that setup is not possible if this client does not support
+skills/plugins or remote Streamable HTTP MCP servers with OAuth, or cannot
+write its configuration. In that case, report the exact limitation and what the
+user can do manually.
 
 ## Finish
 
