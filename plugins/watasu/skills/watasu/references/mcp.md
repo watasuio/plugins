@@ -34,7 +34,8 @@ block; `isError` identifies a failed product operation. Follow the current schem
 - Apps/config/formation: `apps_create`, `apps_rename`, `apps_destroy`, `config_get`,
   `config_set`, `config_unset`, `pods_list`, `pods_scale`, `pods_type`.
 - Access/networking: `members_*`, `access_*`, `apps_join`, `apps_leave`,
-  `apps_lock`, `apps_unlock`, `apps_trust_get`, `apps_trust_set`, `domains_*`.
+  `apps_lock`, `apps_unlock`, `apps_trust_get`, `apps_trust_set`, `domains_*`,
+  `platform_domains_status`, `platform_domains_set`.
 - Managed services: `addons_*` for provisioning, attachments, backups, temporary
   download/upload URLs, restore and promotion; `pg_follow` for a follower.
 - Observability: `logs_query`, `logs_tail`, `metrics_query`, `traces_query`,

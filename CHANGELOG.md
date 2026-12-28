@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.8
+
+- Start authorized app builds directly. Report billing errors if Watasu returns
+  one, without opening a browser to check funds.
+- Document the CLI and MCP switches for default platform addresses.
+
 ## 1.2.7
 
 - Lower app-build pricing to €0.25/hour, billed per running second, with the

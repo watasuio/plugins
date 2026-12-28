@@ -11,9 +11,8 @@ dashboard operations. CLI/MCP-only clients should prepare repository changes and
 report the required dashboard step; MCP can verify build/release state afterwards.
 
 Automatic and manual GitHub builds use the same
-[paid-build balance check](builds-and-buildpacks.md#build-pricing-and-balance).
-An unfunded account does not start build work, even after a passing check or
-push. Check available balance as well as GitHub status before retrying.
+[build pricing](builds-and-buildpacks.md#build-pricing-and-balance).
+Use the deployment result to diagnose a build that did not start.
 
 Before diagnosing an automatic deploy, identify:
 

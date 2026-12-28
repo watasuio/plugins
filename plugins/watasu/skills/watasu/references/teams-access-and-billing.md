@@ -55,11 +55,11 @@ sandbox runtime/storage, templates, checkpoints, volumes, and data transfer.
 Plan names, included quotas, prices, and limits change over time. Consult the
 live dashboard and current docs before quoting or comparing them.
 
-Billing is prepaid. Check the selected team's balance, charges, and subscription
-in the dashboard; MCP does not expose billing. Suspension can block deployments
-and sandbox work. Use the customer's top-up flow to resolve a balance issue,
-never an administrator credit or backend-console procedure. Payment, automatic
-top-up, plan changes, and account deletion require explicit user intent.
+Billing is prepaid. Watasu checks funding when a build is requested.
+Only open the dashboard for billing when the user asks for billing help.
+MCP does not expose billing. Suspension can block deployments and sandbox
+work. Use only the customer's top-up flow. Payment, automatic top-up, plan
+changes, and account deletion require explicit user intent.
 
 App builds cost €0.25/hour with 16 vCPU and 30 GiB limits, billed per running
 second, including failed or canceled builds. A positive available balance must

@@ -33,6 +33,26 @@ If pending, inspect the exact domain state and public DNS before changing record
 again. Customer DNS changes happen at the customer's DNS provider; platform TLS
 and routing remain managed by Watasu.
 
+## Default platform addresses
+
+Check which web processes have verified custom domains. Disabling default
+addresses removes the platform route only for those processes. Other web
+processes keep their platform addresses. Custom domains remain unchanged.
+This switch does not restrict direct access to a custom hostname.
+
+```sh
+watasu platform-domains status --app <app>
+```
+
+With explicit permission, use `watasu platform-domains disable --app <app>`
+to turn off the eligible addresses or `watasu platform-domains enable --app <app>`
+to restore them.
+
+In MCP, read `platform_domains_status` with `app_name`. The write tool
+`platform_domains_set` takes the same name and a boolean `disabled`. Use
+`true` to disable or `false` to restore. For a pending change, read status
+again and verify the applied setting and affected endpoints.
+
 ## Private TCP
 
 A process ending in `-tcp` exposes raw TCP only to explicitly trusted sibling
